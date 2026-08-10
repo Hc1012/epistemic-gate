@@ -17,6 +17,10 @@ python -m unittest discover -s tests
 npm test
 ```
 
+The audit must report `PASS (59 allowlisted files)` and verify the byte-exact
+SHA-256 values for both public receipts. Do not override the receipt-specific
+`-text` rules in `.gitattributes`.
+
 Do not add the private scoring archives, decrypted labels, raw rollout traces, judge records, usage ledgers, or an API key. The release audit is designed to catch the known private filenames and common credential patterns, but the final Git diff should still be checked by eye.
 
 ## First GitHub release
@@ -28,7 +32,8 @@ Do not add the private scoring archives, decrypted labels, raw rollout traces, j
   - `Epistemic_Gate_Technical_Report.pdf`
   - `Epistemic_Gate_Results_Deck.pptx`
 
-After the repository URL exists, replace the two placeholders in [LINKEDIN_POST.md](LINKEDIN_POST.md). Use the repository URL for `Repo:` and either the PDF file URL or the release asset URL for `Report:`.
+The final repository and report URLs are recorded in
+[LINKEDIN_POST.md](LINKEDIN_POST.md).
 
 ## What to pin on the repository
 

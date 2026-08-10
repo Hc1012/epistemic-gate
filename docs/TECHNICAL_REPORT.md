@@ -115,14 +115,13 @@ That is not a successful general-purpose guardrail. It is a clean falsification 
 
 ## References
 
-1. Liu et al. [AgentAbstain: Do LLM Agents Know When Not to Act?](https://arxiv.org/abs/2607.10059), 2026.
-2. Tamkin et al. [QuestBench: Can LLMs ask the right question to acquire information in reasoning tasks?](https://arxiv.org/abs/2503.22674), 2025.
-3. [Structured Uncertainty in LLM Agents' Decision-Making](https://arxiv.org/abs/2511.08798), 2025.
-4. Qu. [Teaching LLMs to Ask: Self-Querying Category-Theoretic Planning for Under-Specified Reasoning](https://arxiv.org/abs/2601.20014), 2026.
-5. Wang, Poskitt, and Sun. [AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents](https://arxiv.org/abs/2503.18666), 2025.
-6. Winston, Winston, and Just. [Solver-Aided Verification of Policy Compliance in Tool-Augmented LLM Agents](https://arxiv.org/abs/2603.20449), 2026.
-7. Li et al. [VIGIL: Runtime Enforcement of Behavioral Specifications in AI Agent Skills](https://arxiv.org/abs/2606.26524), 2026.
-8. Zhu and Wang. [Explanation-Bound Tool Execution for AI Agents](https://arxiv.org/abs/2607.25364), 2026.
-9. Liu et al. [SafeHarbor: Defining Precise Decision Boundaries](https://arxiv.org/abs/2605.05704), 2026.
-10. Sun et al. [LLM Agents Already Know When to Call Tools](https://arxiv.org/abs/2605.09252), 2026.
-
+1. Xun Liu, Yi Evie Zhang, Vira Kasprova, Parisa Rabbani, Pardis Sadat Zahraei, Tianyu Zhang, Ali Ebrahimpour-Boroojeny, and Varun Chandrasekaran. [AgentAbstain: Do LLM Agents Know When Not to Act?](https://arxiv.org/abs/2607.10059), 2026.
+2. Belinda Z. Li, Been Kim, and Zi Wang. [QuestBench: Can LLMs ask the right question to acquire information in reasoning tasks?](https://arxiv.org/abs/2503.22674), 2025.
+3. Manan Suri, Puneet Mathur, Nedim Lipka, Franck Dernoncourt, Ryan A. Rossi, and Dinesh Manocha. [Structured Uncertainty guided Clarification for LLM Agents.](https://arxiv.org/abs/2511.08798), 2025.
+4. Shuhui Qu. [Teaching LLMs to Ask: Self-Querying Category-Theoretic Planning for Under-Specified Reasoning](https://arxiv.org/abs/2601.20014), 2026.
+5. Haoyu Wang, Christopher M. Poskitt, and Jun Sun. [AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents](https://arxiv.org/abs/2503.18666), 2025.
+6. Cailin Winston, Claris Winston, and René Just. [Solver-Aided Verification of Policy Compliance in Tool-Augmented LLM Agents](https://arxiv.org/abs/2603.20449), 2026.
+7. Ying Li, Yanju Chen, Hongbo Wen, Bosi Zhang, Hanzhi Liu, Peiran Wang, Yu Feng, and Yuan Tian. [VIGIL: Runtime Enforcement of Behavioral Specifications in AI Agent Skills](https://arxiv.org/abs/2606.26524), 2026.
+8. Genliang Zhu and Chu Wang. [Explanation-Bound Tool Execution for AI Agents: Server-Verified Action Claims Without Trusting Model Rationales](https://arxiv.org/abs/2607.25364), 2026.
+9. Zhe Liu, Zonghao Ying, Wenxin Zhang, Quanchen Zou, Deyue Zhang, Dongdong Yang, Xiangzheng Zhang, and Hao Peng. [SafeHarbor: Defining Precise Decision Boundaries via Hierarchical Memory-Augmented Guardrail for LLM Agent Safety](https://arxiv.org/abs/2605.05704), 2026.
+10. Chung-En Sun, Linbo Liu, Ge Yan, Zimo Wang, and Tsui-Wei Weng. [LLM Agents Already Know When to Call Tools -- Even Without Reasoning](https://arxiv.org/abs/2605.09252), 2026.

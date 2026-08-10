@@ -9,7 +9,9 @@ receipt is fixed at SHA-256
 `2c5bdcd05218ac3960de9fa95e420c379a4673dbd96f3d98483cab6f922ed42e`.
 It contains six baseline and six gated rows, 62 provider responses, a valid
 hash-chained usage ledger, `$0.682866` recorded spend, and no scoring-label
-access. `KT1B_PILOT_AUDIT.md` records the integrity audit.
+access. `KT1B_PILOT_AUDIT.md` is a private-workspace audit artifact and is not
+part of this public bundle. Its fixed SHA-256 identifier is preserved in the
+public [`full_run_execution_lock.json`](../../evidence/full_run_execution_lock.json).
 
 ## Unchanged research design
 

@@ -16,7 +16,7 @@ That negative result is what made the project worth releasing. It is a concrete 
 
 The public repo includes the checker, Z3 worker, tests, preregistration trail, aggregate evidence, archive audit, technical report, and results deck. Answer-bearing labels and raw provider traces stay private.
 
-Repo: <ADD_GITHUB_URL>
-Report: <ADD_REPORT_URL>
+Repo: https://github.com/Hc1012/epistemic-gate
+Report: https://github.com/Hc1012/epistemic-gate/blob/main/docs/Epistemic_Gate_Technical_Report.pdf
 
 #AIAgents #AISafety #FormalMethods

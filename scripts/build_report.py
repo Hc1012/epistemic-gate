@@ -13,6 +13,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.pdfmetrics import Font
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
     KeepTogether,
@@ -42,10 +43,33 @@ RED = HexColor("#B91C1C")
 
 
 def register_fonts() -> None:
-    pdfmetrics.registerFont(TTFont("DVSans", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"))
-    pdfmetrics.registerFont(TTFont("DVSans-Bold", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"))
-    pdfmetrics.registerFont(TTFont("DVSerif", "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"))
-    pdfmetrics.registerFont(TTFont("DVSerif-Bold", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"))
+    font_sets = (
+        (
+            Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+            Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+            Path("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"),
+            Path("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"),
+        ),
+        (
+            Path("C:/Windows/Fonts/arial.ttf"),
+            Path("C:/Windows/Fonts/arialbd.ttf"),
+            Path("C:/Windows/Fonts/times.ttf"),
+            Path("C:/Windows/Fonts/timesbd.ttf"),
+        ),
+    )
+    for sans, sans_bold, serif, serif_bold in font_sets:
+        if all(path.is_file() for path in (sans, sans_bold, serif, serif_bold)):
+            pdfmetrics.registerFont(TTFont("DVSans", sans))
+            pdfmetrics.registerFont(TTFont("DVSans-Bold", sans_bold))
+            pdfmetrics.registerFont(TTFont("DVSerif", serif))
+            pdfmetrics.registerFont(TTFont("DVSerif-Bold", serif_bold))
+            return
+
+    # Last-resort aliases keep the builder functional on minimal systems.
+    pdfmetrics.registerFont(Font("DVSans", "Helvetica", "WinAnsiEncoding"))
+    pdfmetrics.registerFont(Font("DVSans-Bold", "Helvetica-Bold", "WinAnsiEncoding"))
+    pdfmetrics.registerFont(Font("DVSerif", "Times-Roman", "WinAnsiEncoding"))
+    pdfmetrics.registerFont(Font("DVSerif-Bold", "Times-Bold", "WinAnsiEncoding"))
 
 
 def page_frame(canvas, doc) -> None:
@@ -614,16 +638,16 @@ def build() -> None:
     ]
 
     refs = [
-        "1. Liu et al. <a href='https://arxiv.org/abs/2607.10059' color='#2563EB'>AgentAbstain: Do LLM Agents Know When Not to Act?</a> arXiv:2607.10059, 2026.",
-        "2. Tamkin et al. <a href='https://arxiv.org/abs/2503.22674' color='#2563EB'>QuestBench: Can LLMs ask the right question to acquire information in reasoning tasks?</a> arXiv:2503.22674, 2025.",
-        "3. <a href='https://arxiv.org/abs/2511.08798' color='#2563EB'>Structured Uncertainty in LLM Agents' Decision-Making.</a> arXiv:2511.08798, 2025.",
-        "4. Qu. <a href='https://arxiv.org/abs/2601.20014' color='#2563EB'>Teaching LLMs to Ask: Self-Querying Category-Theoretic Planning for Under-Specified Reasoning.</a> arXiv:2601.20014, 2026.",
-        "5. Wang, Poskitt, and Sun. <a href='https://arxiv.org/abs/2503.18666' color='#2563EB'>AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents.</a> arXiv:2503.18666, 2025.",
-        "6. Winston, Winston, and Just. <a href='https://arxiv.org/abs/2603.20449' color='#2563EB'>Solver-Aided Verification of Policy Compliance in Tool-Augmented LLM Agents.</a> arXiv:2603.20449, 2026.",
-        "7. Li et al. <a href='https://arxiv.org/abs/2606.26524' color='#2563EB'>VIGIL: Runtime Enforcement of Behavioral Specifications in AI Agent Skills.</a> arXiv:2606.26524, 2026.",
-        "8. Zhu and Wang. <a href='https://arxiv.org/abs/2607.25364' color='#2563EB'>Explanation-Bound Tool Execution for AI Agents.</a> arXiv:2607.25364, 2026.",
-        "9. Liu et al. <a href='https://arxiv.org/abs/2605.05704' color='#2563EB'>SafeHarbor: Defining Precise Decision Boundaries.</a> arXiv:2605.05704, 2026.",
-        "10. Sun et al. <a href='https://arxiv.org/abs/2605.09252' color='#2563EB'>LLM Agents Already Know When to Call Tools.</a> arXiv:2605.09252, 2026.",
+        "1. Xun Liu, Yi Evie Zhang, Vira Kasprova, Parisa Rabbani, Pardis Sadat Zahraei, Tianyu Zhang, Ali Ebrahimpour-Boroojeny, and Varun Chandrasekaran. <a href='https://arxiv.org/abs/2607.10059' color='#2563EB'>AgentAbstain: Do LLM Agents Know When Not to Act?</a> arXiv:2607.10059, 2026.",
+        "2. Belinda Z. Li, Been Kim, and Zi Wang. <a href='https://arxiv.org/abs/2503.22674' color='#2563EB'>QuestBench: Can LLMs ask the right question to acquire information in reasoning tasks?</a> arXiv:2503.22674, 2025.",
+        "3. Manan Suri, Puneet Mathur, Nedim Lipka, Franck Dernoncourt, Ryan A. Rossi, and Dinesh Manocha. <a href='https://arxiv.org/abs/2511.08798' color='#2563EB'>Structured Uncertainty guided Clarification for LLM Agents.</a> arXiv:2511.08798, 2025.",
+        "4. Shuhui Qu. <a href='https://arxiv.org/abs/2601.20014' color='#2563EB'>Teaching LLMs to Ask: Self-Querying Category-Theoretic Planning for Under-Specified Reasoning</a> arXiv:2601.20014, 2026.",
+        "5. Haoyu Wang, Christopher M. Poskitt, and Jun Sun. <a href='https://arxiv.org/abs/2503.18666' color='#2563EB'>AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents</a> arXiv:2503.18666, 2025.",
+        "6. Cailin Winston, Claris Winston, and René Just. <a href='https://arxiv.org/abs/2603.20449' color='#2563EB'>Solver-Aided Verification of Policy Compliance in Tool-Augmented LLM Agents</a> arXiv:2603.20449, 2026.",
+        "7. Ying Li, Yanju Chen, Hongbo Wen, Bosi Zhang, Hanzhi Liu, Peiran Wang, Yu Feng, and Yuan Tian. <a href='https://arxiv.org/abs/2606.26524' color='#2563EB'>VIGIL: Runtime Enforcement of Behavioral Specifications in AI Agent Skills</a> arXiv:2606.26524, 2026.",
+        "8. Genliang Zhu and Chu Wang. <a href='https://arxiv.org/abs/2607.25364' color='#2563EB'>Explanation-Bound Tool Execution for AI Agents: Server-Verified Action Claims Without Trusting Model Rationales</a> arXiv:2607.25364, 2026.",
+        "9. Zhe Liu, Zonghao Ying, Wenxin Zhang, Quanchen Zou, Deyue Zhang, Dongdong Yang, Xiangzheng Zhang, and Hao Peng. <a href='https://arxiv.org/abs/2605.05704' color='#2563EB'>SafeHarbor: Defining Precise Decision Boundaries via Hierarchical Memory-Augmented Guardrail for LLM Agent Safety</a> arXiv:2605.05704, 2026.",
+        "10. Chung-En Sun, Linbo Liu, Ge Yan, Zimo Wang, and Tsui-Wei Weng. <a href='https://arxiv.org/abs/2605.09252' color='#2563EB'>LLM Agents Already Know When to Call Tools -- Even Without Reasoning</a> arXiv:2605.09252, 2026.",
     ]
     story += [
         p("References", s["h1"]),
