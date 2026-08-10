@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If this project is useful to your work, please cite it using this metadata."
+title: "Epistemic Gate: A preregistered stress test of hard pre-execution verification for tool agents"
+type: software
+authors:
+  - family-names: Chames
+    given-names: Joseph
+version: 0.1.0
+date-released: 2026-08-10
+license: MIT
+keywords:
+  - LLM agents
+  - tool use
+  - runtime verification
+  - abstention
+  - SMT
+  - AI reliability
+

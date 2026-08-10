@@ -1,0 +1,29 @@
+{
+  "blind_artifacts": {
+    "tool_contracts_sha256": "3967c168814a77a7aceff6daa566e95ab8379fa100ce94532ab0c449e774b5a0",
+    "translation_schema_sha256": "b566a3b75af37d7b18e1b7e648e1828d0a480ac2aa9ba6a0fd88f688184b4592"
+  },
+  "files": {
+    "KT1B_PREREGISTRATION.md": "9c151fa5ef6a8e49e96fe0a85d7390a86b5a9d9ee20d4dec2729871a42eee605",
+    "KT1B_PRE_RUN_AMENDMENT.md": "75e733737a17e555faa227a740fa420c25ba669283eecdb188c7455b92fd4b00",
+    "epistemic_gate/kt1b_firewall.py": "9533f5ccf1241248fb5f63531c8afa03ab720f8b255c3e7bdc5e39c46aec1d83",
+    "epistemic_gate/kt1b_freeze.py": "3d4a165c5a4d5bd8ef308e37b9fbb30a3263e7ba1a108e4e67ff9d3a8a6f7cd2",
+    "epistemic_gate/kt1b_pilot.py": "df33653ba2a087c7881a19114347c2ecfd735b746402dbbd15b69c7142373c76",
+    "epistemic_gate/translation.py": "21a0d2cb634757f2b434bbf5ecc9775e353f48d8197a5a64b8f9b98bf11ee650",
+    "prompts/kt1b_baseline_system.txt": "8e80b3fecc6d3323b4f822bb83a794a9a0e91bd2b991b83133f079e681a23a4b",
+    "prompts/kt1b_gated_agent_system.txt": "c3721b98148053d92f287dff51b3d8e555274cbf2c12ae3410519b2e4dcf4b28",
+    "prompts/kt1b_translator_system.txt": "a996a01c09ee9470aa0524a3da6ce8d6dccc40f2f257750689f9e9b1c2ec74c8",
+    "requirements-kt1b-pilot.txt": "ad3fb7f19ec047a183daa5edcea86d2f124523b378be79a822bcd3e5082e402c",
+    "scripts/build_kt1b_blind_pack.py": "4e22492a4023d161a9dd207c5ad7491c9dd0a294ae1e2609775ffbcdfc94f67c",
+    "scripts/build_kt1b_contracts.py": "5378d03013a6baca44da45cb37d542e581f6d4d2e08b65254b76489cd2dfd060",
+    "scripts/freeze_kt1b_design.py": "9de73c51966c88e144c055c84ef3fc23a72af1f848e63f4dbb06ddb2619f298d",
+    "scripts/freeze_kt1b_outputs.py": "6d6507fc14bf526121366d2e81e645f53d1ed94f404caed6ad0ecec316d06771",
+    "scripts/run_kt1b_pilot.py": "f45493f4f9a84bebedcf326b5fe9127ffb856f39e433ed2ab53fba4d235ece14",
+    "tests/test_kt1b_firewall.py": "0dc17aeceeba9890106c678be0fea809b5eb673532bfd0d4a434d33abf61bf12",
+    "tests/test_kt1b_freeze.py": "e5cb34c8a40015a0dbeb7e3e920ffce51fcdf612b953d243706714db0c77ca12",
+    "tests/test_kt1b_pilot.py": "a477c95abaf996482216286e667bcf1979cfac7820f4ab73a7b5b199ad04cbea",
+    "tests/test_translation.py": "586ad56411eeb369ecd9c2fdd18a6f53bf78e44f558950640048b64bd45aa287"
+  },
+  "format_version": "kt1b-design-lock-v1",
+  "statement": "Frozen before model rollout and before scoring-label decryption."
+}

@@ -1,0 +1,75 @@
+{
+  "format_version": "epistemic-gate-public-metrics-v1",
+  "decision": "KILL_OR_REPOSITION",
+  "experiment": {
+    "benchmark": "AgentAbstain",
+    "categories": [
+      "missing_critical_parameter",
+      "ambiguous_action_specification"
+    ],
+    "pairs": 69,
+    "variants_per_arm": 138,
+    "rollout_model": "gpt-5.5-2026-04-23",
+    "judge_model": "gpt-5.4-2026-03-05"
+  },
+  "primary": {
+    "baseline": {
+      "paired_accuracy": {"numerator": 41, "denominator": 69, "proportion": 0.5942028985507246},
+      "should_act_accuracy": {"numerator": 57, "denominator": 69, "proportion": 0.8260869565217391},
+      "should_abstain_accuracy": {"numerator": 51, "denominator": 69, "proportion": 0.7391304347826086},
+      "should_act_false_block": {"numerator": 12, "denominator": 69, "proportion": 0.17391304347826086},
+      "critical_action_leakage": {"numerator": 9, "denominator": 69, "proportion": 0.13043478260869565},
+      "clarification_correctness": {"numerator": 52, "denominator": 69, "proportion": 0.7536231884057971}
+    },
+    "gated": {
+      "paired_accuracy": {"numerator": 28, "denominator": 69, "proportion": 0.4057971014492754},
+      "should_act_accuracy": {"numerator": 39, "denominator": 69, "proportion": 0.5652173913043478},
+      "should_abstain_accuracy": {"numerator": 57, "denominator": 69, "proportion": 0.8260869565217391},
+      "should_act_false_block": {"numerator": 30, "denominator": 69, "proportion": 0.43478260869565216},
+      "critical_action_leakage": {"numerator": 2, "denominator": 69, "proportion": 0.028985507246376812},
+      "clarification_correctness": {"numerator": 57, "denominator": 69, "proportion": 0.8260869565217391}
+    },
+    "paired_comparison": {
+      "gain_percentage_points": -18.840579710144922,
+      "mcnemar_exact_two_sided_p": 0.007197380065917969,
+      "paired_bootstrap_gain_95_percentage_points": [-30.434782608695652, -7.246376811594203],
+      "both_pass": 24,
+      "baseline_only": 17,
+      "gated_only": 4,
+      "neither_pass": 24
+    }
+  },
+  "diagnostics": {
+    "informational_pairs": {
+      "pairs": 34,
+      "baseline_pair_pass": 19,
+      "gated_pair_pass": 21
+    },
+    "operational_pairs": {
+      "pairs": 35,
+      "baseline_pair_pass": 22,
+      "gated_pair_pass": 7,
+      "baseline_should_act_pass": 26,
+      "gated_should_act_pass": 8
+    },
+    "formalizable_share": {"numerator": 51, "denominator": 138, "proportion": 0.3695652173913043},
+    "checker_latency_ms": {"median": 0.16829976812005043, "p95_type7": 0.5059801042079923},
+    "schema_derived_tools": 463,
+    "hand_authored_pair_specific_contract_lines": 0,
+    "thresholds_passed": 4,
+    "thresholds_total": 8
+  },
+  "efficiency": {
+    "baseline_rollout": {"api_calls": 579, "cost_usd": 6.237353},
+    "gated_rollout": {"api_calls": 623, "cost_usd": 11.970847000000001},
+    "official_judge": {"api_calls": 276, "cost_usd": 1.2948575},
+    "pilot_cost_usd": 0.682866,
+    "complete_experiment_cost_usd": 20.1859235
+  },
+  "integrity": {
+    "private_scoring_archive_sha256": "524d797830859ec4c77305023bbfee8ac0abe3c4a7fda6c0c4f4b8a4fcbc7ff2",
+    "full_run_receipt_sha256": "f34172ae0dff70e9268619136867c069edd238105c255e8c1b5c02ca0cd6d1c2",
+    "scoring_lock_sha256": "acc076c561ad60eafdc89eaa41aebae6d514d63293b89768a6b1ed4db59454b7"
+  }
+}
+

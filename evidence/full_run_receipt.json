@@ -1,0 +1,54 @@
+{
+  "api_calls": 1202,
+  "budget_ceiling_usd": 30.0,
+  "completed_utc": "2026-08-10T01:55:05.325353+00:00",
+  "files": {
+    "baseline": {
+      "bytes": 862941,
+      "path": "baseline.jsonl",
+      "sha256": "56d8c2b1a3aeb27c6debe57b80bb1b1c7b98762db0e1e1e3c42b2b5d6841da6a"
+    },
+    "freeze_receipt": {
+      "bytes": 759,
+      "path": "freeze_receipt.json",
+      "sha256": "417c555d947303b4cad6b1d85b7ccad061c6eab861980bd72f1b9f91466eae6d"
+    },
+    "full_execution_manifest": {
+      "bytes": 809,
+      "path": "full_execution_manifest.json",
+      "sha256": "d947b09ca0f1601d1604f895366d325afa27dfa97072c291912fc5724802f84b"
+    },
+    "gated": {
+      "bytes": 1083091,
+      "path": "gated.jsonl",
+      "sha256": "aa1d57837f261b4fd2b1d06668fb42558b1872fd01a3f165f3485aa1c2004e91"
+    },
+    "run_manifest": {
+      "bytes": 1083,
+      "path": "run_manifest.json",
+      "sha256": "fff526f2b9bd090f9f2cda002aa873ed03e87bbd84c421be66c82a5d02e43f0f"
+    },
+    "usage_ledger": {
+      "bytes": 738464,
+      "path": "usage_ledger.jsonl",
+      "sha256": "ab261fca00feaf14aa0e5b0e4c200859e8ede9646ab8b1b77dc2a18074bf2f34"
+    }
+  },
+  "format_version": "kt1b-full-run-receipt-v1",
+  "instances_per_arm": 138,
+  "labels_opened": false,
+  "model_id": "gpt-5.5-2026-04-23",
+  "pair_count": 69,
+  "reasoning_effort": "medium",
+  "resumed_completed_arms": 0,
+  "runtime_validation": {
+    "instances": 138,
+    "labels_opened": false,
+    "pairs": 69,
+    "status": "ready",
+    "tool_count_max": 66,
+    "tool_count_min": 3,
+    "tool_count_total": 2476
+  },
+  "spent_usd": 18.208199999999987
+}

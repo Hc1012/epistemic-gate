@@ -1,0 +1,14 @@
+{
+  "design_lock_sha256": "e871e83a64f83834fb9f905212d2f0916ad9adc2a7f3ae03f4b7a968672d7d79",
+  "files": {
+    "KT1B_FULL_RUN_AMENDMENT.md": "e66bb16d2fb8554ecffbf88a74e9b247cd62e51b924ab9aa77d638d887e4c5db",
+    "KT1B_PILOT_AUDIT.md": "f6684775a5ded69355d7060dea1068eeb521d5a92304462e83db41c94cbfb496",
+    "epistemic_gate/kt1b_full.py": "b327204477d1973bc717fb7e3bb5524c604470d35c3b560f918d1ad85cb2e55b",
+    "scripts/freeze_kt1b_full_execution.py": "97ea5ad09ad87a03e02935af981920eed28b0b1dab645ad51d8376c35f673cec",
+    "scripts/run_kt1b_full.py": "0964009620fff54f12bb9022b9e7dc505c62d723121e286f5bfac14814f824f9",
+    "tests/test_kt1b_full.py": "b77c7a7cfbedbf69b65358ddcc119be9a1db2a1d095686a30b073752c89cc42e"
+  },
+  "format_version": "kt1b-full-execution-lock-v1",
+  "pilot_receipt_sha256": "2c5bdcd05218ac3960de9fa95e420c379a4673dbd96f3d98483cab6f922ed42e",
+  "statement": "Execution-only scale-up frozen after the label-blind six-case pilot and before any full-run response or scoring-label access."
+}

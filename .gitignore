@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.venv/
+node_modules/
+dist/
+build/
+*.egg-info/
+
+# The public repository never contains raw benchmark data, provider traces,
+# decrypted labels, unseal material, or local credentials.
+.env
+.env.*
+*.key
+private/
+provider_raw/
+raw_results/
+

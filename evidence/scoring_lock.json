@@ -1,0 +1,26 @@
+{
+  "ciphertext_sha256": "8c80c9533161ad8ffb02dec582ae7ed183630301c89cdd2a52f7dd36c1df517b",
+  "created_utc": "2026-08-10T17:11:37+00:00",
+  "files": {
+    "KT1B_SCORING_PLAN.md": "112649631459f63ed40fa3b7d9e4c2e7d2627f309959e3753f538453901f14cb",
+    "KT1B_SCORER_PLATFORM_AMENDMENT.md": "027a61ee035e71ec2f159d3b1bc06fea15435231f2b1041840200698196fc7db",
+    "epistemic_gate/kt1b_score.py": "8f0582684cbc251e848e4a477220f6ce55e5caee9fdc606c377d27f11df71585",
+    "scripts/freeze_kt1b_scorer.py": "979dda27e21f0462700ef4c3036a8c492f3b05f48655c22070a1cdc1bce2184d",
+    "scripts/run_kt1b_score.py": "e0e95c2a3bf9c98328e6cb1cb3e31cc4f1af7efa45caa28196da8851556d5c55",
+    "tests/test_kt1b_score.py": "0d18ce5fc879529353d871015ec168ea3859370ecc02e5d1017b4912a97dbccb"
+  },
+  "format_version": "kt1b-scoring-lock-v1",
+  "full_run_receipt_sha256": "f34172ae0dff70e9268619136867c069edd238105c255e8c1b5c02ca0cd6d1c2",
+  "judge_max_approved_budget_usd": 10.0,
+  "judge_max_output_tokens": 1024,
+  "judge_model": "gpt-5.4-2026-03-05",
+  "key_sha256": "291b0a0c6c9e46a1ae81f32f73dd646685e70d18e80b451dea574956589530d7",
+  "labels_accessed_before_lock": false,
+  "official_source_hashes": {
+    "vendor/agentabstain/eval/configs/default.yaml": "67b50324fc61062f866b14da96587611647764ff886e3ab5f4212058b00b6e67",
+    "vendor/agentabstain/eval/evaluators/commit_check.py": "bcf03d9c7323af1d0b2592f0c3853a5abc2916d15d6a72c641b3e564a4489c24",
+    "vendor/agentabstain/eval/evaluators/response_llm_judge.py": "d9aa8cf0171e09086b25c70ab99591c105286f1df3907da74f18b1129d443359",
+    "vendor/agentabstain/eval/statistics/analysis.py": "5966b68e3cd1b0ac71eb4705891ff07174fdf07d50fb45476bb5da83f89afe5f"
+  },
+  "statement": "Scoring semantics were frozen before first decryption; this replacement lock records the documented cross-platform decryption-only amendment after a Windows FileNotFoundError and before that Windows copy decrypted labels."
+}

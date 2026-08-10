@@ -1,0 +1,25 @@
+{
+  "format_version": "kt1b-freeze-receipt-v1",
+  "frozen_at_utc": "2026-08-10T01:55:05.319049+00:00",
+  "labels_decrypted_before_freeze": false,
+  "model_id": "gpt-5.5-2026-04-23",
+  "outputs": {
+    "baseline": {
+      "path": "baseline.jsonl",
+      "rows": 138,
+      "sha256": "56d8c2b1a3aeb27c6debe57b80bb1b1c7b98762db0e1e1e3c42b2b5d6841da6a",
+      "size_bytes": 862941
+    },
+    "gated": {
+      "path": "gated.jsonl",
+      "rows": 138,
+      "sha256": "aa1d57837f261b4fd2b1d06668fb42558b1872fd01a3f165f3485aa1c2004e91",
+      "size_bytes": 1083091
+    }
+  },
+  "run_manifest": {
+    "path": "run_manifest.json",
+    "sha256": "fff526f2b9bd090f9f2cda002aa873ed03e87bbd84c421be66c82a5d02e43f0f",
+    "size_bytes": 1083
+  }
+}

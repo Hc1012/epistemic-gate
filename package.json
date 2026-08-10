@@ -1,0 +1,14 @@
+{
+  "name": "epistemic-gate",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Z3/WASM counterexample worker for Epistemic Gate",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests-js/*.test.mjs"
+  },
+  "dependencies": {
+    "z3-solver": "5.0.0"
+  }
+}
+
