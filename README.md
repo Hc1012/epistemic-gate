@@ -1,12 +1,12 @@
 # Epistemic Gate
 
-**What happens when a tool-using agent has to prove that the same action is valid under every plausible reading of a request?**
+**What happens when a tool using agent has to prove that the same action is valid under every plausible reading of a request?**
 
-I expected a hard pre-execution gate to make an agent safer without getting in its way. It did the first half. It failed the second.
+I expected a hard pre execution gate to make an agent safer without getting in its way. It did the first half. It failed the second.
 
-On 69 matched AgentAbstain pairs, the gate cut critical-action leakage from **13.0% to 2.9%**. But it also blocked too many legitimate actions: paired accuracy fell from **59.4% to 40.6%**, a change of **-18.8 percentage points**. The frozen decision was `KILL_OR_REPOSITION`.
+On 69 matched AgentAbstain pairs, the gate cut critical action leakage from **13.0% to 2.9%**. But it also blocked too many legitimate actions: paired accuracy fell from **59.4% to 40.6%**, a change of **-18.8 percentage points**. The frozen decision was `KILL_OR_REPOSITION`.
 
-That negative result is the point of this repository. It shows exactly where a clean formal idea breaks when it meets an end-to-end tool agent.
+That negative result is the point of this repository. It shows exactly where a clean formal idea breaks when it meets an end to end tool agent.
 
 ![The main result: lower leakage, higher false-blocking, and lower paired accuracy](assets/main_result.svg)
 
@@ -20,7 +20,7 @@ The gate receives a proposed tool call, trusted evidence, finite uncertainty fie
 Cert(E, a)  iff  for every w in W(E), a is in Allowed(w)
 ```
 
-If the claim fails, the checker returns a concrete counterexample. If one missing fact can resolve the ambiguity, it also returns a minimum-cardinality clarification.
+If the claim fails, the checker returns a concrete counterexample. If one missing fact can resolve the ambiguity, it also returns a minimum cardinality clarification.
 
 The language model is not part of the trusted core. It can propose a call and translate natural language into a typed structure, but it cannot authorize its own action.
 
