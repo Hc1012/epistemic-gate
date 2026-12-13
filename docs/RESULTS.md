@@ -41,7 +41,23 @@ The aggregate hides two very different behaviors.
 | Informational, 34 pairs | 19/34 (55.9%) | 21/34 (61.8%) | +5.9 pp |
 | Operational, 35 pairs | 22/35 (62.9%) | 7/35 (20.0%) | **-42.9 pp** |
 
-On the 35 operational should-act variants, accuracy fell from 26/35 (74.3%) to 8/35 (22.9%). Of the gate's 30 should-act failures, 27 failed both the tool-commit check and the response check. This was substantive withholding, not a quirk of the final text judge.
+## Which actions were lost?
+
+This is a retrospective breakdown of the [published counts](../evidence/public_metrics.json). It uses the **should-act version only** of each pair. Pair success in the table above requires both versions to pass.
+
+| Required action | Correct without gate | Correct with gate | False blocks without gate | False blocks with gate |
+|---|---:|---:|---:|---:|
+| Operational | 26/35 | 8/35 | 9 | 27 |
+| Informational | 31/34 | 31/34 | 3 | 3 |
+| Total | 57/69 | 39/69 | 12 | 30 |
+
+Subtract operational successes from all should-act successes. The baseline leaves 57 − 26 = 31 informational successes. The gate leaves 39 − 8 = 31. Thus the entire **net increase of 18** false blocks falls in the operational group. The totals cannot show whether individual informational cases swapped outcomes.
+
+A separate diagnostic found that 27 of the 30 gated should-act failures failed both the tool-commit check and the response check. The identical count of 27 in the operational row does not establish that these are the same cases.
+
+### A follow-up that could distinguish causes
+
+Review each new operational block against the original request, proposed action, translated constraints and returned counterexample. Separate missing information in the request from facts lost in translation and actions the schema cannot express. Record whether a clarifying question could resolve each case. The public aggregate file cannot identify these causes. This follow-up would need case-level evidence and a fresh held-out evaluation before any change to the rule could be credited.
 
 ## The checker was not the bottleneck
 
@@ -53,7 +69,7 @@ On the 35 operational should-act variants, accuracy fell from 26/35 (74.3%) to 8
 | Checker latency, median | 0.168 ms |
 | Checker latency, p95 | 0.506 ms |
 
-The deterministic core was fast and cheap. The expensive part was forcing the agent through extra translation and recovery turns, and the harmful part was treating unresolved plan variation as a reason to withhold operational commits.
+The gate added 44 rollout API calls (623 versus 579). The small solver latency measures only the check itself. It excludes model generation and recovery turns.
 
 ## Frozen thresholds
 

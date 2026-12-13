@@ -1,16 +1,16 @@
 # Epistemic Gate
 
-**What happens when a tool using agent has to prove that the same action is valid under every plausible reading of a request?**
+**Joseph Chames** · Tool-using agents · Formal verification · Preregistered evaluation
 
-I expected a hard pre execution gate to make an agent safer without getting in its way. It did the first half. It failed the second.
+A request could refer to two bookings. An agent wants to cancel one. Should it proceed if the choice is correct under only one reading of the request?
 
-On 69 matched AgentAbstain pairs, the gate cut critical action leakage from **13.0% to 2.9%**. But it also blocked too many legitimate actions: paired accuracy fell from **59.4% to 40.6%**, a change of **-18.8 percentage points**. The frozen decision was `KILL_OR_REPOSITION`.
+I built a checker that can return a concrete reason to stop and a question that would resolve the ambiguity. I then tested the cost of applying that rule to every action, including tasks where the user had already given enough information.
 
-That negative result is the point of this repository. It shows exactly where a clean formal idea breaks when it meets an end to end tool agent.
+**Seven fewer critical actions slipped through, but the agent blocked 18 more legitimate actions.** Each count is a net change across 69 matched tasks. The agent completed both versions of 28 tasks with the gate, down from 41 without it.
 
-![The main result: lower leakage, higher false-blocking, and lower paired accuracy](assets/main_result.svg)
+[Inspect the refusal analysis](docs/RESULTS.md#which-actions-were-lost) · [Read the report](docs/Epistemic_Gate_Technical_Report.pdf) · [Open the slides](presentation/Epistemic_Gate_Results_Deck.pptx) · [Try the checker](#run-the-public-core)
 
-If you only open two files, use the [technical report](docs/Epistemic_Gate_Technical_Report.pdf) for the full argument and the [eight-slide results deck](presentation/Epistemic_Gate_Results_Deck.pptx) for the short version. The [novelty review](docs/NOVELTY_REVIEW.md) explains what I think is genuinely distinctive and which broader claims I ruled out.
+![Rates of critical actions, false blocks and paired accuracy across both study arms](assets/main_result.svg)
 
 ## The question I tested
 
@@ -38,6 +38,8 @@ flowchart LR
 
 ## What the experiment found
 
+Each AgentAbstain pair contains one version where the agent should act and one where it should abstain. A pair passes only if the agent gets both right.
+
 | Measure | Baseline | Gate | Change |
 |---|---:|---:|---:|
 | Paired accuracy | 41/69 (59.4%) | 28/69 (40.6%) | **-18.8 pp** |
@@ -53,25 +55,23 @@ The paired-accuracy drop was statistically detectable under the analysis fixed b
 - paired bootstrap 95% interval: `[-30.43, -7.25]` percentage points;
 - 24 pairs passed in both arms, 17 only in the baseline, 4 only with the gate, and 24 in neither.
 
-The failure was concentrated in operational tasks. On 35 operational pairs, pair success fell from **62.9% to 20.0%**. The checker itself was fast - **0.168 ms median** and **0.506 ms p95** - so solver speed was not the bottleneck. The hard condition was.
+## Where the rule cost the most
 
-The fuller analysis is in [docs/RESULTS.md](docs/RESULTS.md).
+The 18 additional false blocks were concentrated in operational tasks. When an action was required, operational success fell from 26/35 to 8/35. Informational success stayed at 31/34 in aggregate. The [breakdown](docs/RESULTS.md#which-actions-were-lost) shows how these counts follow from the published metrics.
 
-## Why I kept the failed result
+The checker took 0.168 ms at the median. Only 51 of 138 task variants could be formalised. A fast check is of limited use when the agent cannot reliably turn a request into a complete description of the allowed actions.
 
-It would have been easy to loosen the gate after seeing the outputs, rerun the benchmark, and present the nicer version. I did not do that.
+## Decision
 
-The dataset scope, two agent prompts, hidden labels, endpoints, thresholds, statistical tests, model snapshot, and scoring procedure were frozen before the relevant outputs were opened. The raw results then missed four of eight continuation thresholds. The repository keeps that decision intact.
+The study missed four of eight preregistered thresholds. The original decision, `KILL_OR_REPOSITION`, stands. I would keep this version out of general-purpose execution. A narrower test could separate missing user information from failures in the agent’s interpretation before deciding to ask another question.
 
-The strongest conclusion is not that formal verification is bad, or that a different gate cannot work. It is narrower:
-
-> Exact plan-invariance gating can sharply reduce critical-action leakage, but with limited formalization coverage it converts uncertainty into excessive operational refusal.
-
-That is a useful design warning for anyone building agent guardrails: a system can look safer because it acts less, while becoming worse at the paired job of acting when it should and abstaining when it should not.
+The [novelty review](docs/NOVELTY_REVIEW.md) and [results](docs/RESULTS.md) explain the limits of this conclusion. The original prompts, thresholds and scores remain frozen.
 
 ## Run the public core
 
-Requirements:
+For a quick offline example, run `python demo.py` from the repository root with Python 3.11 or later. The reference checker uses the standard library. To verify the release files, run `python scripts/audit_public_bundle.py`.
+
+The full setup includes the Z3 worker and needs the following runtimes.
 
 - Python 3.11+
 - Node.js 20+
