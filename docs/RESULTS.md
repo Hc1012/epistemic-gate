@@ -55,6 +55,14 @@ Subtract operational successes from all should-act successes. The baseline leave
 
 A separate diagnostic found that 27 of the 30 gated should-act failures failed both the tool-commit check and the response check. The identical count of 27 in the operational row does not establish that these are the same cases.
 
+### How many individual actions could have changed?
+
+The operational net loss of 18 allows **18 to 26 newly blocked actions** alongside **0 to 8 recoveries**. In informational tasks, equal scores still allow up to three losses balanced by three recoveries. These are mathematical bounds from the published should-act margins, not estimates of how often a particular failure mode occurred.
+
+For 35 operational cases with 26 and 8 successes, the two sets can share anywhere from zero to eight successes. Subtract the overlap from each arm to bound the switches. The paired-task table above uses a different outcome and cannot identify that overlap.
+
+Run `python refusal_audit.py` at the repository root to calculate the bounds and independently check the exact paired test from the public counts. [Source](../refusal_audit.py)
+
 ### A follow-up that could distinguish causes
 
 Review each new operational block against the original request, proposed action, translated constraints and returned counterexample. Separate missing information in the request from facts lost in translation and actions the schema cannot express. Record whether a clarifying question could resolve each case. The public aggregate file cannot identify these causes. This follow-up would need case-level evidence and a fresh held-out evaluation before any change to the rule could be credited.
